@@ -1,0 +1,39 @@
+{
+ "name": "arcface",
+ "kind": "embedder",
+ "recipe": {
+  "width": 1.0,
+  "dim": 128,
+  "epochs": 14,
+  "batch": 128,
+  "lr": 0.08,
+  "weight_decay": 0.0005,
+  "margin": 0.3,
+  "scale": 30.0,
+  "low_light_aug": 0.3,
+  "identities": 900,
+  "seed": 0
+ },
+ "train_identities": 900,
+ "train_images": 9900,
+ "data_hash": "0f9ddab24b92be50",
+ "params": 50736,
+ "macs": 2893664,
+ "loss_curve": [
+  18.2099,
+  15.7378,
+  10.4893,
+  6.4476,
+  4.6536,
+  3.7589,
+  3.0808,
+  2.5645,
+  2.1874,
+  1.8689,
+  1.5934,
+  1.3712,
+  1.2022,
+  1.1241
+ ],
+ "train_seconds": 108.4
+}

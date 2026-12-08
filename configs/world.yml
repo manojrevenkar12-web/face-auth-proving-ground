@@ -1,0 +1,27 @@
+# The synthetic world: who exists, how they are captured, how they are attacked.
+image_size: 56            # model input, pixels per side
+render_scale: 2           # faces are drawn at 2x and downsampled
+skin_tones:               # BGR base colours per cohort (light, medium, dark)
+  - [178, 196, 228]
+  - [120, 150, 196]
+  - [62, 84, 118]
+devices:                  # phone camera tiers; the enrolment camera is a separate, controlled profile
+  high: { share: 0.4, noise: 0.012, blur: [0.0, 0.5], exposure: [0.85, 1.15], low_light: 0.05, jpeg: [80, 95] }
+  mid:  { share: 0.4, noise: 0.025, blur: [0.2, 0.9], exposure: [0.7, 1.2],  low_light: 0.15, jpeg: [65, 90] }
+  low:  { share: 0.2, noise: 0.045, blur: [0.5, 1.4], exposure: [0.55, 1.25], low_light: 0.30, jpeg: [45, 75] }
+enrolment: { noise: 0.006, blur: [0.0, 0.2], exposure: [0.95, 1.05], jpeg: [95, 95] }
+pose: { yaw_deg: 22, roll_deg: 12, shift_px: 2.5, scale: 0.06 }
+occlusion: { glasses: 0.15, lower_mask: 0.06, hand: 0.04 }
+attacks:
+  print:  { halftone_period: [3.0, 5.0], dynamic_range: [0.62, 0.8], warp: 0.04 }
+  replay: { moire_amplitude: [0.05, 0.12], moire_period: [3.0, 7.0], glare: 0.5, blue_cast: 0.08 }  # period in sensor pixels
+  # never in training: only in the monitoring weeks and the red-team sweep
+  mask:   { texture_smoothing: 6.0, eye_hole_darkness: 0.5, edge: 0.35 }
+splits:
+  dev:     { seed: 1,   identities: { train: 900, calib: 500, test: 600 } }
+  heldout: { seed: 301, identities: { calib: 500, test: 600 } }
+captures: { train_per_identity: 10, eval_selfies: 8 }
+# held-out worlds change what the camera and attacker do, within ranges the dev data never showed
+heldout_shift:
+  replay_moire_amplitude: [0.025, 0.06]  # better screens: weaker moire
+  low_device_noise: 0.055

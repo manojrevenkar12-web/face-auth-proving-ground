@@ -1,0 +1,13 @@
+[package]
+name = "hamming-search"
+version = "0.1.0"
+edition = "2021"
+description = "1:N nearest search over packed binary face codes, the inner loop of a duplicate check"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,41 @@
+{
+ "name": "distilled",
+ "kind": "embedder",
+ "recipe": {
+  "width": 1.0,
+  "dim": 128,
+  "epochs": 14,
+  "batch": 128,
+  "lr": 0.08,
+  "weight_decay": 0.0005,
+  "margin": 0.3,
+  "scale": 30.0,
+  "low_light_aug": 0.3,
+  "identities": 900,
+  "seed": 0,
+  "distill_from": "wide",
+  "distill_weight": 4.0
+ },
+ "train_identities": 900,
+ "train_images": 9900,
+ "data_hash": "0f9ddab24b92be50",
+ "params": 50736,
+ "macs": 2893664,
+ "loss_curve": [
+  21.7884,
+  17.9147,
+  12.3907,
+  8.0468,
+  5.84,
+  4.6161,
+  3.7801,
+  3.1842,
+  2.6922,
+  2.3377,
+  2.0238,
+  1.7906,
+  1.6164,
+  1.5374
+ ],
+ "train_seconds": 167.5
+}

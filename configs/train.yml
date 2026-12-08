@@ -1,0 +1,29 @@
+# Training recipes. Variants differ from `base` only in the keys they set.
+base:
+  width: 1.0
+  dim: 128
+  epochs: 14
+  batch: 128
+  lr: 0.08
+  weight_decay: 0.0005
+  margin: 0.3
+  scale: 30.0
+  low_light_aug: 0.3        # share of batches darkened to low-light levels
+  identities: 900
+  seed: 0
+embedders:
+  softmax:        { margin: 0.0 }
+  arcface:        {}
+  arcface_m07:    { margin: 0.7 }
+  wide:           { width: 1.5 }
+  # the base model's size, taught by the wide model: what fits the phone budget
+  distilled:      { distill_from: wide, distill_weight: 4.0 }
+  # trained on more images per person but with no low-light augmentation and half the dark-skin identities
+  skewed:         { low_light_aug: 0.0, drop_dark_share: 0.5, epochs: 16 }
+pad:
+  width: 0.75
+  epochs: 10
+  batch: 128
+  lr: 0.05
+  weight_decay: 0.0005
+  seed: 0

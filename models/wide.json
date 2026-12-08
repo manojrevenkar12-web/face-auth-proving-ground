@@ -1,0 +1,39 @@
+{
+ "name": "wide",
+ "kind": "embedder",
+ "recipe": {
+  "width": 1.5,
+  "dim": 128,
+  "epochs": 14,
+  "batch": 128,
+  "lr": 0.08,
+  "weight_decay": 0.0005,
+  "margin": 0.3,
+  "scale": 30.0,
+  "low_light_aug": 0.3,
+  "identities": 900,
+  "seed": 0
+ },
+ "train_identities": 900,
+ "train_images": 9900,
+ "data_hash": "0f9ddab24b92be50",
+ "params": 93640,
+ "macs": 5996304,
+ "loss_curve": [
+  18.0217,
+  14.89,
+  9.3204,
+  5.7701,
+  4.1948,
+  3.3074,
+  2.6357,
+  2.1559,
+  1.7462,
+  1.4598,
+  1.1729,
+  0.9731,
+  0.8207,
+  0.7568
+ ],
+ "train_seconds": 231.8
+}

@@ -1,0 +1,11 @@
+bootstrap: 500
+gallery: { size: 20000, newcomers: 2000, duplicates: 2000 }
+weeks: 12
+traffic: { users_per_week: 900, replay_share: 0.01, mask_share: 0.03 }
+incidents:
+  dev:
+    new_phone: { week: 5, ramp: 0.04, cap: 0.4, blur: [1.5, 2.1], noise: 0.01, colour_temp: 0.2 }  # rollout share grows 4 points a week
+    mask_wave: { week: 8 }
+  heldout:
+    new_phone: { week: 6, ramp: 0.03, cap: 0.4, blur: [1.4, 2.0], noise: 0.015, colour_temp: -0.18 }
+    mask_wave: { week: 9 }

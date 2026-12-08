@@ -1,0 +1,27 @@
+# Operating points, budgets and release rules. Thresholds are chosen on calibration identities only.
+operating_point:
+  fmr: 0.001                 # 1:1 Face Auth: at most one false match per 1,000 impostor attempts
+  fmr_strict: 0.0001         # reported alongside
+pad:
+  bpcer: 0.02                # at most 2 in 100 live users asked to retry because PAD thought they were an attack
+quality:
+  retake_budget: 0.08        # at most 8% of live captures sent back for a retake
+  max_retakes: 2
+budget:                      # the phone budget every release must fit, both models together
+  macs: 6000000
+  weight_bytes: 220000       # int8 weights on disk
+release:
+  aggregate_noninferiority: 0.005   # upper 95% bound of the FNMR increase vs production
+  cohort_confidence: 0.99           # a cohort regresses if its FNMR increase is above zero at this confidence
+  int8_drop_max: 0.01               # int8 may not add more than 1 point of FNMR over fp32
+  cohort_fmr_factor: 1.5            # no skin-tone cohort's FMR above 1.5x production's for that cohort
+dedup:
+  fpir_target: 0.01          # at most 1 in 100 new people wrongly flagged as already enrolled
+  duplicate_share: 0.02
+  measured_sizes: [1000, 2000, 5000, 10000, 20000]
+  extrapolated_sizes: [100000, 1000000, 10000000, 100000000]
+  code_bits: 256
+monitoring:
+  baseline_weeks: 4
+  sigma: 4.0                 # alarm when a weekly rate leaves the baseline by this many standard deviations
+  novelty_quantile: 0.99     # PAD-feature distance above this calibration quantile counts as novel

@@ -1,0 +1,10 @@
+.venv
+.git
+data
+results
+docs
+tests
+kernels/hamming/target
+.pytest_cache
+.ruff_cache
+.hypothesis

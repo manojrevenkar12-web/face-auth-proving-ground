@@ -1,0 +1,50 @@
+[project]
+name = "face-auth-proving-ground"
+version = "1.0.0"
+description = "On-device face verification and presentation attack detection with a biometric release process"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "numpy>=2.0",
+  "opencv-python-headless>=4.10",
+  "pyyaml>=6.0",
+  "pydantic>=2.8",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+fap = "fap.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "hypothesis>=6.112", "httpx>=0.27", "ruff>=0.6", "pyright>=1.1.380"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fap"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/fap/lab/report.py" = ["E501"]
+"src/fap/lab/svg.py" = ["E501"]
+"src/fap/world/faces.py" = ["RUF046", "RUF005"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
