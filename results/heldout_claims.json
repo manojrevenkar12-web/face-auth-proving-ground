@@ -1,0 +1,197 @@
+{
+ "hash": "868d038245f7cd0f",
+ "claims_sha": "ded4e108947212e7",
+ "claims": [
+  {
+   "id": "operating_point_holds",
+   "text": "The threshold set for FMR 1/1,000 on dev calibration people keeps FMR at most 2/1,000 on new people",
+   "metric": "matchers.arcface.fmr",
+   "op": "<=",
+   "value": 0.002,
+   "dev": 0.001016,
+   "observed": 0.001,
+   "held": true
+  },
+  {
+   "id": "fnmr_at_operating_point",
+   "text": "Production model rejects at most 7% of genuine selfies at that threshold",
+   "metric": "matchers.arcface.fnmr",
+   "op": "<=",
+   "value": 0.07,
+   "dev": 0.04646,
+   "observed": 0.0546,
+   "held": true
+  },
+  {
+   "id": "low_end_phones_carry_the_errors",
+   "text": "Low-end phones are rejected at least 3x as often as high-end phones",
+   "metric": "derived.low_to_high_phone_fnmr",
+   "op": ">=",
+   "value": 3.0,
+   "dev": 6.953,
+   "observed": 11.46,
+   "held": true
+  },
+  {
+   "id": "quality_gate_pays",
+   "text": "The quality gate cuts whole-flow genuine rejections by at least 0.5 points",
+   "metric": "derived.quality_gate_frr_cut",
+   "op": ">=",
+   "value": 0.005,
+   "dev": 0.0173,
+   "observed": 0.021,
+   "held": true
+  },
+  {
+   "id": "int8_costs_little",
+   "text": "int8 adds at most 1 point of FNMR over fp32",
+   "metric": "derived.int8_fnmr_delta",
+   "op": "<=",
+   "value": 0.01,
+   "dev": -0.00083,
+   "observed": 0.0,
+   "held": true
+  },
+  {
+   "id": "hybrid_beats_cnn_on_prints",
+   "text": "The hybrid PAD accepts at least 5 points fewer prints than the CNN alone",
+   "metric": "derived.hybrid_print_gain_over_cnn",
+   "op": ">=",
+   "value": 0.05,
+   "dev": 0.175,
+   "observed": 0.1367,
+   "held": true
+  },
+  {
+   "id": "prints_mostly_stopped",
+   "text": "The hybrid PAD accepts at most 45% of prints",
+   "metric": "pad.hybrid.apcer_print",
+   "op": "<=",
+   "value": 0.45,
+   "dev": 0.31833,
+   "observed": 0.3283,
+   "held": true
+  },
+  {
+   "id": "redteam_prediction_low",
+   "text": "Prediction from the dev red team: better screens get through at least 20% of the time (dev sweep predicts 34%)",
+   "metric": "pad.hybrid.apcer_replay",
+   "op": ">=",
+   "value": 0.2,
+   "dev": 0.03833,
+   "observed": 0.3033,
+   "held": true
+  },
+  {
+   "id": "redteam_prediction_high",
+   "text": "...and at most 50% of the time",
+   "metric": "pad.hybrid.apcer_replay",
+   "op": "<=",
+   "value": 0.5,
+   "dev": 0.03833,
+   "observed": 0.3033,
+   "held": true
+  },
+  {
+   "id": "masks_get_through",
+   "text": "Honest negative: masks, never trained on, get past the hybrid PAD at least 85% of the time",
+   "metric": "pad.hybrid.apcer_mask",
+   "op": ">=",
+   "value": 0.85,
+   "dev": 0.98333,
+   "observed": 0.9733,
+   "held": true
+  },
+  {
+   "id": "skewed_raises_tone_fmr",
+   "text": "The skewed-data candidate raises false matches for some skin tone by at least 1.25x",
+   "metric": "derived.skewed_tone_fmr_ratio",
+   "op": ">=",
+   "value": 1.25,
+   "dev": 1.634,
+   "observed": 2.32,
+   "held": true
+  },
+  {
+   "id": "gate_blocks_skewed",
+   "text": "The release gate blocks the skewed-data candidate",
+   "metric": "releases.skewed.passes",
+   "op": "==",
+   "value": 0,
+   "dev": 0,
+   "observed": 0.0,
+   "held": true
+  },
+  {
+   "id": "reused_threshold_floods_dedup",
+   "text": "Reusing the 1:1 threshold flags at least 30% of genuinely new people at 1,000 enrolled",
+   "metric": "dedup.measured.0.fixed_fpir",
+   "op": ">=",
+   "value": 0.3,
+   "dev": 0.6205,
+   "observed": 0.647,
+   "held": true
+  },
+  {
+   "id": "scaled_threshold_holds_fpir",
+   "text": "The scaled threshold (tail fitted on dev) keeps false duplicate flags at most 2% at 20,000 enrolled",
+   "metric": "dedup.measured.4.scaled_fpir",
+   "op": "<=",
+   "value": 0.02,
+   "dev": 0.0025,
+   "observed": 0.0035,
+   "held": true
+  },
+  {
+   "id": "scaled_threshold_cost",
+   "text": "...while missing at most 5% of returning people at 20,000",
+   "metric": "dedup.measured.4.scaled_fnir",
+   "op": "<=",
+   "value": 0.05,
+   "dev": 0.014,
+   "observed": 0.016,
+   "held": true
+  },
+  {
+   "id": "binary_codes_cost_accuracy",
+   "text": "256-bit codes miss at least 2 points more returning people than embeddings at the same false-flag rate",
+   "metric": "derived.binary_minus_float_fnir",
+   "op": ">=",
+   "value": 0.02,
+   "dev": 0.0665,
+   "observed": 0.0665,
+   "held": true
+  },
+  {
+   "id": "mpc_exact",
+   "text": "The secret-shared Hamming distance equals the plaintext distance",
+   "metric": "dedup.binary.mpc_matches_plaintext",
+   "op": "==",
+   "value": 1,
+   "dev": 1,
+   "observed": 1.0,
+   "held": true
+  },
+  {
+   "id": "sliced_monitor_first",
+   "text": "The per-device monitor catches the new phone at least one week before the all-traffic monitor",
+   "metric": "derived.phone_sliced_lead_weeks",
+   "op": ">=",
+   "value": 1,
+   "dev": 1,
+   "observed": 3.0,
+   "held": true
+  },
+  {
+   "id": "no_false_alarms",
+   "text": "No monitor alarms before either incident",
+   "metric": "derived.false_alarms",
+   "op": "==",
+   "value": 0,
+   "dev": 0,
+   "observed": 0.0,
+   "held": true
+  }
+ ],
+ "held": 19
+}

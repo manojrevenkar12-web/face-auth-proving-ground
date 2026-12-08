@@ -103,9 +103,13 @@ The two-party secret-shared Hamming distance $mpc_ok the plaintext distance.
 ![Monitoring weeks](docs/charts/monitoring.svg)
 
 A new phone model rolls out from the marked week; its reject rate is several times the others'. The
-per-device monitor alarms $phone_sliced, the all-traffic monitor $phone_aggregate. The mask wave is caught by
-the PAD-reject monitor: $mask_pad, and by the novelty monitor: $mask_novelty. False alarms before either
+per-device monitor alarms $phone_sliced, the all-traffic monitor $phone_aggregate. False alarms before either
 incident: $false_alarms.
+
+No label-free monitor sees the masks. The novelty monitor on known phones, first alarm after the mask week: $mask_novelty.
+The PAD-reject monitor, first alarm after the mask week: $mask_pad; but PAD passes $apcer_mask of masks, so any alarm there comes from
+other traffic: in the held-out weeks it is the new phone's blurred captures being taken for attacks, rising with
+its share of users.
 
 ## Findings
 
@@ -114,9 +118,10 @@ incident: $false_alarms.
 2. **Average improvements hide group regressions.** The candidate trained without low-light augmentation and
    with half the darkest-tone people has a better aggregate FNMR ($skew_fnmr) and raises false matches for one
    skin tone $skew_fmr_ratio. Shipping on the aggregate, with or without a budget check, would ship it.
-3. **The phone budget decides as much as accuracy.** The wider network is the most accurate candidate and does not
-   fit. Distilling it into the production-sized network keeps the budget; the gate ships it only when the
-   improvement holds on every cohort and per-tone FMR.
+3. **The phone budget decides as much as accuracy.** The wider network is more accurate than production and does
+   not fit. Distilling it into the production-sized network keeps the budget, but the gain is within noise: the
+   gate ships it only when it is non-inferior at 95% and no cohort or skin tone gets worse, and keeps production
+   otherwise. On dev it shipped; on held-out it did not.
 4. **Attack detection fails at the edge of its training data.** Replays with weaker moire than training get
    through, and the red team predicts by how much before any held-out data is seen. Masks, never trained on,
    get through almost always, and neither PAD rejects nor the novelty monitor notice them. That gap needs attack
