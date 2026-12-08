@@ -24,7 +24,7 @@ from fap.evaluation import metrics
 from fap.models import linear, quantize, train
 from fap.quality import measures
 from fap.rng import stream
-from fap.world.dataset import DEVICES, KINDS, Images, get
+from fap.world.dataset import DEVICES, KINDS, Images, get, render
 
 PAD_DESIGNS = ("classical", "cnn", "hybrid")
 
@@ -34,8 +34,22 @@ def halves(ds: Images) -> tuple[np.ndarray, np.ndarray]:
     return a, ~a
 
 
+CALIB_IDENTITIES = 60  # the first dev calibration identities: enough for 512 live and 512 mixed images
+
+
+def calibration_images(cfg: Config) -> Images:
+    """The int8 calibration images, rendered in memory so the service needs no data folder.
+
+    Rendering is deterministic per identity, so these are exactly the first images of the cached dev
+    calibration set, and the study and the service build identical int8 models.
+    """
+    return render(
+        cfg, "dev", "calib", ("print", "replay", "mask"), cfg.world["captures"]["eval_selfies"], limit=CALIB_IDENTITIES
+    )
+
+
 def int8_models(cfg: Config, names: list[str]) -> dict[str, torch.nn.Module]:
-    calib = get(cfg, "dev", "calib")
+    calib = calibration_images(cfg)
     live = calib.x[calib.kind == 0][:512]
     out = {n: quantize.int8(train.load_embedder(cfg, n), live) for n in names}
     out["pad"] = quantize.int8(train.load_pad(cfg), calib.x[:512])

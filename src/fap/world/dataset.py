@@ -88,12 +88,13 @@ def render(
     per_identity: int,
     shift: dict[str, Any] | None = None,
     device_override: str | None = None,
+    limit: int | None = None,
 ) -> Images:
     """For each identity: one enrolment capture, `per_identity` phone captures, one of each attack kind."""
     w = cfg.world
     seed = w["splits"][split]["seed"]
     rows: list[tuple] = []
-    for uid in uid_range(cfg, split, part):
+    for uid in list(uid_range(cfg, split, part))[:limit]:
         who = faces.identity(w, seed, uid)
         g = stream(seed, f"captures:{part}:{uid}")
         c = faces.capture_conditions(w, g, "enrol")
